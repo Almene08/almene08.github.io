@@ -143,9 +143,9 @@ const researchPublications = [
   </>
 ),
 
-    venue: "ACL Rolling Review",
+    venue: "NeurIPS 2026 Workshop",
 
-    status: "Under review",
+    status: "Published · Workshop paper",
 
     links: [],
   },
@@ -162,11 +162,18 @@ const talksAndPresentations = [
       "AI in Scientific Research: Where are we, what could go wrong and how to avoid it?",
     description:
       "Discussed the growing use of AI and autonomous agents in scientific research, the reliability and research integrity risks that can arise, and possible safeguards. I also shared my academic journey and advice on preparing for graduate school with AIMS students.",
+    thumbnail: "/aims-talk.jfif",
     venue: "African Institute for Mathematical Sciences (AIMS) Cameroon",
     location: "Limbe, Cameroon",
     date: "October 2026",
     type: "Invited Talk",
-    links: [],
+    links: [
+      {
+        type: "slides",
+        url: "https://o365coloradoedu-my.sharepoint.com/:b:/r/personal/alme7171_colorado_edu/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Falme7171%5Fcolorado%5Fedu%2FDocuments%2FInvited%20talk%20at%20AIMS%20Cameroon%2Epdf&parent=%2Fpersonal%2Falme7171%5Fcolorado%5Fedu%2FDocuments&share=cQqZ5Goe%5FAUEQakOCck8knv5EgUDD0k11DlKt1OPxexGTXkmxA",
+        label: "View Slides",
+      },
+    ],
   },
   {
     id: 1,
