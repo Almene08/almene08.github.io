@@ -34,7 +34,7 @@ const researchPublications = [
 
     venue: "arXiv preprint, 2026",
 
-    status: "Preprint",
+    status: "Preprint · Under review at NAACL 2027",
 
     links: [
       {
@@ -68,7 +68,7 @@ const researchPublications = [
       </>
     ),
     venue: "arXiv preprint, 2026",
-    status: "Preprint",
+    status: "Preprint · Under review at ACM TRUST 2027",
     links: [
       {
         type: "paper",
