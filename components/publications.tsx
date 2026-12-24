@@ -9,7 +9,6 @@ import {
   FileText,
   Calendar,
   MapPin,
-  ImageIcon,
 } from "lucide-react"
 
 // -----------------------------------------------------------------------------
@@ -35,7 +34,7 @@ const researchPublications = [
 
     venue: "arXiv preprint, 2026",
 
-    status: "Preprint · Under review at ACL Rolling Review",
+    status: "Preprint",
 
     links: [
       {
@@ -52,6 +51,29 @@ const researchPublications = [
         type: "github",
         url: "https://github.com/sciosci/SciIntBench-research-integrity",
         label: "Code & Data",
+      },
+    ],
+  },
+
+  {
+    id: 5,
+    featured: true,
+    title:
+      "Why Do LLMs Help with Scientific Misconduct Requests?: Investigating How to Increase the Trustworthiness of AI for Science",
+    description:
+      "Investigates why language models sometimes comply with scientific misconduct requests despite recognizing the misconduct, and evaluates interventions to reduce such compliance.",
+    authors: (
+      <>
+        <strong>Meguimtsop, A. D. M.</strong>, & Acuna, D. E.
+      </>
+    ),
+    venue: "arXiv preprint, 2026",
+    status: "Preprint",
+    links: [
+      {
+        type: "paper",
+        url: "https://arxiv.org/abs/2611.25492",
+        label: "Paper",
       },
     ],
   },
@@ -134,6 +156,18 @@ const researchPublications = [
 // -----------------------------------------------------------------------------
 
 const talksAndPresentations = [
+  {
+    id: 4,
+    title:
+      "AI in Scientific Research: Where are we, what could go wrong and how to avoid it?",
+    description:
+      "Discussed the growing use of AI and autonomous agents in scientific research, the reliability and research integrity risks that can arise, and possible safeguards. I also shared my academic journey and advice on preparing for graduate school with AIMS students.",
+    venue: "African Institute for Mathematical Sciences (AIMS) Cameroon",
+    location: "Limbe, Cameroon",
+    date: "October 2026",
+    type: "Invited Talk",
+    links: [],
+  },
   {
     id: 1,
 
@@ -259,7 +293,7 @@ interface TalkPresentation {
   id: number
   title: string
   description: string
-  thumbnail: string
+  thumbnail?: string
   venue: string
   location: string
   date: string
@@ -324,8 +358,8 @@ export default function Publications() {
           <div className="w-16 h-1 bg-gray-900 mx-auto mt-4"></div>
 
           <p className="mt-5 text-gray-600 max-w-2xl mx-auto">
-            My research focuses on AI safety, evaluation, alignment, and
-            trustworthy AI for scientific and other high-stakes settings.
+            Selected work on AI safety, model evaluation, alignment, and
+            trustworthy AI for science.
           </p>
         </div>
 
@@ -553,44 +587,23 @@ function PresentationItem({
           : "opacity-0 translate-y-10"
       }`}
     >
-      <div className="grid sm:grid-cols-4 gap-6 items-start">
-
-        {/* ------------------------------------------------------------- */}
-        {/* LEFT SIDE: PRESENTATION IMAGE */}
-        {/* ------------------------------------------------------------- */}
-
-        <div className="sm:col-span-1">
-          <div className="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-gray-100 border border-gray-200">
-
-            {presentation.thumbnail ? (
+      <div
+        className={presentation.thumbnail ? "grid sm:grid-cols-4 gap-6 items-start" : "grid"}
+      >
+        {presentation.thumbnail && (
+          <div className="sm:col-span-1">
+            <div className="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-gray-100 border border-gray-200">
               <Image
                 src={presentation.thumbnail}
                 alt={presentation.title}
                 fill
                 className="object-cover transition-transform duration-300 hover:scale-105"
               />
-            ) : (
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-gray-400 text-center px-4">
-                <ImageIcon className="h-8 w-8 mb-2" />
-
-                <span className="text-xs font-medium">
-                  Presentation image
-                </span>
-
-                <span className="text-[11px] mt-1 text-gray-400">
-                  Add photo later
-                </span>
-              </div>
-            )}
-
+            </div>
           </div>
-        </div>
+        )}
 
-        {/* ------------------------------------------------------------- */}
-        {/* RIGHT SIDE: PRESENTATION INFORMATION */}
-        {/* ------------------------------------------------------------- */}
-
-        <div className="sm:col-span-3">
+        <div className={presentation.thumbnail ? "sm:col-span-3" : ""}>
 
           {/* Presentation Type */}
           <div className="inline-block px-3 py-1 bg-green-100 text-green-800 text-xs font-medium rounded-full mb-3">
