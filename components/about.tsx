@@ -57,19 +57,8 @@ export default function About() {
           <div className="w-16 h-1 bg-gray-900 mx-auto mt-4"></div>
         </div>
 
-        {/* <div
-          ref={ref}
-          className={`grid md:grid-cols-2 gap-12 items-center transition-all duration-1000 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-            }`}
-        > */}
-          {/* <div className="relative h-[550px] md:h-120">
-            <Image
-              src="/almene-headshot.jpg?height=1200&width=700"
-              alt="Almene De Meran Meguimtsop"
-              fill
-              className="object-cover rounded-lg shadow-lg"
-            />
-          </div> */}
+
+
   <div
   ref={ref}
   className={`grid md:grid-cols-2 gap-12 items-start transition-all duration-1000 ${
@@ -87,41 +76,40 @@ export default function About() {
 </div>
           <div>
             <p className="text-gray-600 mb-6 leading-relaxed">
-  I am a Ph.D. student in Computer Science at the University of Colorado
-  Boulder, advised by{" "}
-  <a
-    href="https://www.colorado.edu/cs/daniel-acuna"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="text-blue-600 hover:text-blue-800 underline"
-  >
-    Prof. Daniel Acuña
-  </a>
-  . My research focuses on AI safety and alignment, particularly how to
-  evaluate and improve the reliability of large language models and agentic
-  AI systems in scientific and other high-stakes settings. I develop
-  benchmarks and evaluation methods to study how AI systems respond to
-  adversarial, ambiguous, and norm-sensitive requests, with current work
-  spanning research integrity, model disparities, and trustworthy AI for
-  science.
-</p>
-
-<p className="text-gray-600 mb-6 leading-relaxed">
-  More broadly, I am interested in understanding why failures emerge in
-  increasingly capable AI systems and developing methods that help them
-  behave reliably under real-world constraints. My work draws on natural
-  language processing, red teaming, machine learning, and alignment methods,
-  and I am particularly interested in research that connects rigorous
-  evaluation with practical safeguards.
-</p>
-<p className="text-gray-600 mb-6">
-  My path to computer science has been interdisciplinary. Before starting my Ph.D., 
-  I earned a Master’s in Physics, a Master’s in Data Science, and a postgraduate diploma 
-  in Quantitative Life Sciences, experiences that exposed me to different ways of 
-  approaching scientific problems. This background continues to shape my research and 
-  my interest in developing AI systems that can support scientific work reliably and 
-  responsibly.
-</p>
+              I am a PhD student in Computer Science at the University of
+              Colorado Boulder, advised by{" "}
+              <a
+                href="https://www.colorado.edu/cs/daniel-acuna"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 hover:text-blue-800 underline"
+              >
+                Prof. Daniel Acuna
+              </a>
+              {" "}in the Science of Science and Computational Discovery Lab.
+              My research focuses on AI safety, alignment, interpretability,
+              and control. I am interested in understanding how AI systems
+              make decisions, why they sometimes fail to behave as intended,
+              and how we can make them more reliable as they become increasingly
+              capable and autonomous.
+            </p>
+            <p className="text-gray-600 mb-6 leading-relaxed">
+              My current work includes evaluating language models, studying
+              alignment failures, and exploring mechanistic interpretability
+              methods to understand and influence model behavior. I am also
+              interested in scalable oversight and AI control, particularly
+              in developing ways to monitor and verify the work of increasingly
+              autonomous AI agents. I am motivated by applications in scientific
+              discovery, reducing catastrophic risks from advanced AI, and
+              other socially beneficial uses of AI.
+            </p>
+            <p className="text-gray-600 mb-6">
+              My academic path has been interdisciplinary. Before starting my
+              PhD, I earned a master's degree in Physics, a master's degree in
+              Data Science, and a postgraduate diploma in Quantitative Life
+              Sciences. These experiences shape my interest in building AI
+              systems that are both capable and reliable.
+            </p>
             <div className="flex space-x-4 mb-8">
               <a
                 href="#contact"
@@ -184,137 +172,7 @@ export default function About() {
                 />
 
                 {/* Scrollable Content */}
-                {/* <div
-                  ref={scrollContainerRef}
-                  className="space-y-3 text-gray-600 max-h-72 overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 hover:scrollbar-thumb-gray-400"
-                  style={{
-                    scrollbarWidth: "thin",
-                    scrollbarColor: "#d1d5db #f3f4f6",
-                  }}
-                >
-                  <div className="p-3 bg-gradient-to-r from-purple-50 to-transparent rounded-lg border-l-4 border-purple-400 hover:shadow-sm transition-shadow duration-200">
-                    <p className="text-sm">
-                      🚀 [2/17/26] Excited to be joining {" "}
-                      <a
-                        href="https://www.microsoft.com/applied-sciences"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-blue-600 hover:text-blue-800 underline font-medium"
-                      >
-                        Microsoft
-                      </a>{" "}  at the Redmond HQ campus as an Applied Science PhD Intern for Summer 2026!
-                    </p>
-                  </div>
 
-                  <div className="p-3 bg-gradient-to-r from-teal-50 to-transparent rounded-lg border-l-4 border-teal-400 hover:shadow-sm transition-shadow duration-200">
-                    <p className="text-sm">
-                      🌍✨ [01/20/26] Two papers accepted to{" "}
-                      <a
-                        href="https://2026.eacl.org/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-blue-600 hover:text-blue-800 underline font-medium"
-                      >
-                        EACL 2026
-                      </a>
-                      : AfriVox (speech recognition for African accents) and AfriMMT-EA (machine translation for East African languages).
-                    </p>
-                  </div>
-
-                  <div className="p-3 bg-gradient-to-r from-yellow-50 to-transparent rounded-lg border-l-4 border-yellow-400 hover:shadow-sm transition-shadow duration-200">
-                    <p className="text-sm">
-                      📊 [11/20/25] Presented my reseach on ASR and NLP systems at the{" "}
-                      <a
-                        href="https://na.eventscloud.com/website/88204/graduate-student-workshop/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-blue-600 hover:text-blue-800 underline font-medium"
-                      >
-                        Summit for AI Institutes Leadership (SAIL) Workshop
-                      </a>{" "}
-                    </p>
-                  </div>
-
-                  <div className="p-3 bg-gradient-to-r from-red-50 to-transparent rounded-lg border-l-4 border-red-400 hover:shadow-sm transition-shadow duration-200">
-                    <p className="text-sm">
-                      🗣️ [8/25/25] Presented my internship findings on the <strong>Pedagogical and Cultural Alignment</strong> of Rori AI to the Anthropic and Rising Academies teams
-                    </p>
-                  </div>
-
-                  <div className="p-3 bg-gradient-to-r from-blue-50 to-transparent rounded-lg border-l-4 border-blue-400 hover:shadow-sm transition-shadow duration-200">
-                    <p className="text-sm">
-                      📜 [8/20/25] Excited to share that our paper on linguistic alignment was accepted to the{" "}
-                      <a
-                        href="https://2025.emnlp.org/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-blue-600 hover:text-blue-800 underline font-medium"
-                      >
-                        EMNLP 2025 conference
-                      </a>{" "}
-                      as a main finding.
-                    </p>
-                  </div>
-
-                  <div className="p-3 bg-gradient-to-r from-green-50 to-transparent rounded-lg border-l-4 border-green-400 hover:shadow-sm transition-shadow duration-200">
-                    <p className="text-sm">
-                      🤝 [6/1/25] Excited to join Rising Academy as a research intern, working on enhancing{" "}
-                      <a
-                        href="https://rori.ai/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-blue-600 hover:text-blue-800 underline font-medium"
-                      >
-                        Rori
-                      </a>{" "}
-                      and Tari learning products.
-                    </p>
-                  </div>
-
-                  <div className="p-3 bg-gradient-to-r from-purple-50 to-transparent rounded-lg border-l-4 border-purple-400 hover:shadow-sm transition-shadow duration-200">
-                    <p className="text-sm">
-                      🌍 [4/15/25] Honored to be elected the inaugural president of the{" "}
-                      <a
-                        href="https://africangradbuffs.org/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-blue-600 hover:text-blue-800 underline font-medium"
-                      >
-                        African Graduate Student Association (AGSA)
-                      </a>{" "}
-                      at CU Boulder.
-                    </p>
-                  </div>
-
-                  <div className="p-3 bg-gradient-to-r from-yellow-50 to-transparent rounded-lg border-l-4 border-yellow-400 hover:shadow-sm transition-shadow duration-200">
-                    <p className="text-sm">
-                      🏆 [3/10/25] Proud to share that our{" "}
-                      <a
-                        href="https://dl.acm.org/doi/10.1145/3706598.3714059"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-blue-600 hover:text-blue-800 underline font-medium"
-                      >
-                        CHI paper
-                      </a>{" "}
-                      received an Honorable Mention Award.
-                    </p>
-                  </div>
-
-                  <div className="p-3 bg-gradient-to-r from-red-50 to-transparent rounded-lg border-l-4 border-red-400 hover:shadow-sm transition-shadow duration-200">
-                    <p className="text-sm">
-                      🎤 [3/2/25] Had the privilege of speaking at the Blacks in AI Panel Session on emerging leaders in
-                      AI graduate preparation.
-                    </p>
-                  </div>
-
-                  <div className="p-3 bg-gradient-to-r from-indigo-50 to-transparent rounded-lg border-l-4 border-indigo-400 hover:shadow-sm transition-shadow duration-200">
-                    <p className="text-sm">
-                      📊 [2/15/25] Presented our research findings at the Winter Text and Discourse Conference,
-                      receiving positive feedback from the academic community.
-                    </p>
-                  </div>
-                </div> */}
 
                 <div
   ref={scrollContainerRef}
@@ -324,6 +182,54 @@ export default function About() {
     scrollbarColor: "#d1d5db #f3f4f6",
   }}
 >
+  {/* December 2026 */}
+  <div className="p-3 bg-gradient-to-r from-blue-50 to-transparent rounded-lg border-l-4 border-blue-400 hover:shadow-sm transition-shadow duration-200">
+    <p className="text-sm">
+      🎓 <strong>[12/2026]</strong> Completed BlueDot Impact&apos;s Technical AI
+      Safety course, building on the Future of AGI course.
+    </p>
+  </div>
+
+  {/* November 2026 preprint */}
+  <div className="p-3 bg-gradient-to-r from-purple-50 to-transparent rounded-lg border-l-4 border-purple-400 hover:shadow-sm transition-shadow duration-200">
+    <p className="text-sm">
+      📝 <strong>[11/2026]</strong> Our preprint{" "}
+      <a
+        href="https://arxiv.org/abs/2611.25492"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-medium text-blue-600 hover:text-blue-800 underline"
+      >
+        Why Do LLMs Help with Scientific Misconduct Requests?
+      </a>
+      {" "}is available on arXiv. We study the gap between recognizing
+      misconduct and acting on that recognition, and evaluate ways to improve
+      model behavior.
+    </p>
+  </div>
+
+  {/* Swarm Alignment Hackathon */}
+  <div className="p-3 bg-gradient-to-r from-teal-50 to-transparent rounded-lg border-l-4 border-teal-400 hover:shadow-sm transition-shadow duration-200">
+    <p className="text-sm">
+      🤖 <strong>[11/2026]</strong> Participated in the Apart Research Swarm
+      Alignment Hackathon, collaborating on a project about multi-agent
+      oversight, verification, and reliability.
+    </p>
+  </div>
+
+  {/* Invited talk at AIMS Cameroon */}
+  <div className="p-3 bg-gradient-to-r from-indigo-50 to-transparent rounded-lg border-l-4 border-indigo-400 hover:shadow-sm transition-shadow duration-200">
+    <p className="text-sm">
+      🎤 <strong>[10/2026]</strong> Gave an invited talk at the African
+      Institute for Mathematical Sciences (AIMS) in Cameroon, titled{" "}
+      <em>
+        AI in Scientific Research: Where are we, what could go wrong and how to avoid it?
+      </em>
+      {" "}I also shared my academic journey and advice on preparing for
+      graduate school with AIMS students.
+    </p>
+  </div>
+
   {/* CU Cafe */}
   <div className="p-3 bg-gradient-to-r from-orange-50 to-transparent rounded-lg border-l-4 border-orange-400 hover:shadow-sm transition-shadow duration-200">
     <p className="text-sm">
@@ -386,7 +292,7 @@ export default function About() {
           Under Adversarial Framing
         </em>
       </a>{" "}
-      is now available on arXiv and is under review at ACL Rolling Review.{" "}
+      is available on arXiv.{" "}
       <a
         href="https://sciosci.github.io/sciintbench/"
         target="_blank"
