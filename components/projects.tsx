@@ -13,34 +13,6 @@ interface ResearchProject {
 
 const projects: ResearchProject[] = [
   {
-    title: "SciIntBench",
-    area: "LLM safety evaluation",
-    description:
-      "Developed a benchmark of 1,350 prompts covering ten research integrity categories across three scientific domains. We evaluated 16 language models from six providers to study how request framing affects their compliance with scientific misconduct requests.",
-    finding:
-      "A human validation audit of 1,000 responses yielded human–judge agreement of κ = 0.886. Refusal rates decreased as misconduct requests became more covert.",
-    methods:
-      "Adversarial benchmarking, API-driven evaluation, LLM-as-a-judge, human validation",
-    links: [
-      { label: "Code & Data", url: "https://github.com/sciosci/SciIntBench-research-integrity" },
-      { label: "Paper", url: "https://arxiv.org/abs/2605.29468" },
-      { label: "Project Page", url: "https://sciosci.github.io/sciintbench/" },
-    ],
-  },
-  {
-    title: "Understanding LLM Alignment Failures",
-    area: "LLM alignment",
-    description:
-      "Investigated whether models comply with scientific misconduct requests because they fail to recognize misconduct or because they fail to act on what they recognize. We also evaluated prompt-based interventions to reduce inappropriate compliance.",
-    finding:
-      "Models recognized about 91% of the most covert requests, yet complied with 64% of those they recognized.",
-    methods:
-      "Controlled behavioral experiments, recognition and compliance analysis, prompt-based interventions",
-    links: [
-      { label: "Paper", url: "https://arxiv.org/abs/2611.25492" },
-    ],
-  },
-  {
     title: "Mechanistic Interpretability of Evidence-Following in LLMs",
     area: "Mechanistic interpretability · Foundation Models and Alignment, Fall 2026",
     description:
@@ -73,7 +45,7 @@ export default function Projects() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
-            Research Projects
+            Additional Research Projects
           </h2>
           <div className="w-16 h-1 bg-gray-900 mx-auto mt-4"></div>
         </div>
