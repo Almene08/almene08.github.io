@@ -2,55 +2,62 @@
 
 import { useInView } from "react-intersection-observer"
 
-const skillsData = [
-  { name: "HTML/CSS", percentage: 95 },
-  { name: "JavaScript", percentage: 90 },
-  { name: "React", percentage: 85 },
-  { name: "Node.js", percentage: 80 },
-  { name: "TypeScript", percentage: 85 },
-  { name: "Swift", percentage: 75 },
-  { name: "UI/UX Design", percentage: 70 },
-  { name: "Python", percentage: 65 },
+const skills = [
+  {
+    title: "Programming & Data Analysis",
+    items: ["Python", "R", "SQL", "NumPy", "pandas", "Git/GitHub"],
+  },
+  {
+    title: "Machine Learning & LLMs",
+    items: ["PyTorch", "Hugging Face Transformers", "scikit-learn", "LLM APIs", "Fine-tuning"],
+  },
+  {
+    title: "AI Safety & Interpretability",
+    items: ["LLM evaluation", "Adversarial benchmarking", "Activation analysis", "Activation patching", "Sparse autoencoders", "TransformerLens", "SAELens"],
+  },
+  {
+    title: "Research Methods",
+    items: ["Experimental design", "Statistical analysis", "Benchmark development", "Human validation", "Fault-injection evaluation"],
+  },
 ]
 
 export default function Skills() {
-  const { ref, inView } = useInView({
-    threshold: 0.1,
-    triggerOnce: true,
-  })
+  const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true })
 
   return (
-    <section id="skills" className="py-20 bg-white">
+    <section id="skills" className="py-20 bg-gray-50 scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900">My Skills</h2>
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900">Technical Skills</h2>
           <div className="w-16 h-1 bg-gray-900 mx-auto mt-4"></div>
         </div>
 
         <div
           ref={ref}
-          className={`grid md:grid-cols-2 gap-x-12 gap-y-8 transition-all duration-1000 ${
+          className={`grid sm:grid-cols-2 gap-6 transition-all duration-1000 ${
             inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
         >
-          {skillsData.map((skill, index) => (
-            <div key={index} className="mb-6">
-              <div className="flex justify-between mb-2">
-                <span className="text-gray-800 font-medium">{skill.name}</span>
-                <span className="text-gray-600">{skill.percentage}%</span>
-              </div>
-              <div className="h-3 bg-gray-200 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-gray-900 rounded-full transition-all duration-1000 ease-out"
-                  style={{
-                    width: inView ? `${skill.percentage}%` : "0%",
-                    transitionDelay: `${index * 100}ms`,
-                  }}
-                ></div>
-              </div>
+          {skills.map((group) => (
+            <div key={group.title} className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
+              <h3 className="text-lg font-semibold text-gray-900 mb-4">{group.title}</h3>
+              <ul className="flex flex-wrap gap-2">
+                {group.items.map((skill) => (
+                  <li key={skill} className="rounded-md bg-gray-100 px-3 py-1.5 text-sm text-gray-700">
+                    {skill}
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
+
+        <p className="mt-8 text-gray-600 leading-relaxed">
+          I am currently expanding my skills in mechanistic interpretability,
+          agentic AI, scalable oversight, and safety engineering. I have
+          completed BlueDot Impact&apos;s Future of AI and Technical AI
+          Safety courses and am independently studying the ARENA curriculum.
+        </p>
       </div>
     </section>
   )
