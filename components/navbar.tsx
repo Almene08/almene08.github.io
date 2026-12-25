@@ -20,7 +20,7 @@ export default function Navbar() {
       }
 
       // Determine active section based on scroll position
-      const sections = ["home", "about", "publications", "experience", "involvement", "miscellaneous", "contact"]
+      const sections = ["home", "about", "publications", "projects", "experience", "skills", "involvement", "miscellaneous", "contact"]
       const sectionElements = sections.map((id) =>
         id === "home" ? document.querySelector("main") : document.getElementById(id),
       )
@@ -60,7 +60,7 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-8">
         <div className="flex justify-center h-16">
-          <div className="flex items-center">
+          <div className="flex items-center min-w-0">
             <div className="flex items-center space-x-1 sm:space-x-2 md:space-x-4 overflow-x-auto">
               <NavLink
                 href="#about"
@@ -79,12 +79,28 @@ export default function Navbar() {
                 Publications
               </NavLink>
               <NavLink
+                href="#projects"
+                active={activeSection === "projects"}
+                scrolled={scrolled}
+                onClick={() => scrollToSection("projects")}
+              >
+                Projects
+              </NavLink>
+              <NavLink
                 href="#experience"
                 active={activeSection === "experience"}
                 scrolled={scrolled}
                 onClick={() => scrollToSection("experience")}
               >
                 Experience
+              </NavLink>
+              <NavLink
+                href="#skills"
+                active={activeSection === "skills"}
+                scrolled={scrolled}
+                onClick={() => scrollToSection("skills")}
+              >
+                Skills
               </NavLink>
               <NavLink
                 href="#involvement"
