@@ -20,72 +20,74 @@ export default function Hero() {
   }, [])
 
   return (
-    <div ref={heroRef} className="relative h-screen w-full overflow-hidden">
+    <div id="home" ref={heroRef} className="relative h-screen w-full overflow-hidden">
       {/* dark overlay */}
-      <div className="absolute inset-0 bg-black/35 z-10"></div>
+      <div className="absolute inset-0 bg-black/25 z-10"></div>
 
-      {/* extra left gradient for text readability */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent z-10"></div>
+      {/* Darken the right side behind the text; keep the artwork visible. */}
+      <div className="absolute inset-0 bg-black/20 lg:bg-transparent lg:bg-gradient-to-l lg:from-black/60 lg:via-black/15 lg:to-transparent z-10"></div>
 
       <Image
         src="/hero-image.jpg"
-        alt="Almene De Meran Meguimtsop"
+        alt=""
         fill
         priority
         className="object-cover scale-001"
         style={{ objectPosition: "100% 15%" }}
       />
 
-      <div className="absolute inset-0 flex flex-col justify-center z-20 px-4 sm:px-8 md:px-16">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-2 max-w-5xl">
-          Almene De Meran Meguimtsop
-        </h1>
+      <div className="absolute inset-0 z-20 flex items-center justify-center lg:justify-end px-5 sm:px-8 lg:px-12 xl:px-16">
+        <div className="w-full max-w-2xl lg:max-w-[44%] text-center lg:text-right">
+          <h1 className="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold text-white mb-3 leading-tight">
+            Almene De Meran Meguimtsop
+          </h1>
 
-        <h5 className="text-sm sm:text-lg md:text-xl lg:text-2xl text-white mb-6 sm:mb-8 max-w-4xl">
-          AI Safety & Alignment • Interpretability • AI Control
-        </h5>
+          <p className="text-base sm:text-lg xl:text-xl 2xl:text-2xl text-white mb-6 sm:mb-8 leading-relaxed">
+            AI Safety & Alignment • Interpretability • AI Control
+          </p>
 
-        <div className="flex flex-row flex-wrap gap-2 sm:gap-4">
-          <a
-            href="/Almene_Meguimtsop_CV.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-3 py-2 sm:px-4 sm:py-2 md:px-6 md:py-3 bg-white text-gray-900 rounded-full hover:bg-gray-100 transition-colors text-center text-xs sm:text-sm md:text-base whitespace-nowrap"
-          >
-            CV
-          </a>
+          <div className="flex flex-row flex-wrap justify-center lg:justify-end gap-2 sm:gap-4">
+            <a
+              href="/Almene_Meguimtsop_CV.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-2 sm:px-4 sm:py-2 md:px-6 md:py-3 bg-white text-gray-900 rounded-full hover:bg-gray-100 transition-colors text-center text-xs sm:text-sm md:text-base whitespace-nowrap"
+            >
+              CV
+            </a>
 
-          <a
-            href="https://www.linkedin.com/in/almene-de-meran-meguimtsop-2355bb231/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-3 py-2 sm:px-4 sm:py-2 md:px-6 md:py-3 bg-white text-gray-900 rounded-full hover:bg-gray-100 transition-colors text-center text-xs sm:text-sm md:text-base whitespace-nowrap"
-          >
-            LinkedIn
-          </a>
+            <a
+              href="https://www.linkedin.com/in/almene-de-meran-meguimtsop-2355bb231/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-2 sm:px-4 sm:py-2 md:px-6 md:py-3 bg-white text-gray-900 rounded-full hover:bg-gray-100 transition-colors text-center text-xs sm:text-sm md:text-base whitespace-nowrap"
+            >
+              LinkedIn
+            </a>
 
-          <a
-            href="https://github.com/Almene08"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-3 py-2 sm:px-4 sm:py-2 md:px-6 md:py-3 bg-white text-gray-900 rounded-full hover:bg-gray-100 transition-colors text-center text-xs sm:text-sm md:text-base whitespace-nowrap"
-          >
-            GitHub
-          </a>
+            <a
+              href="https://github.com/Almene08"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-2 sm:px-4 sm:py-2 md:px-6 md:py-3 bg-white text-gray-900 rounded-full hover:bg-gray-100 transition-colors text-center text-xs sm:text-sm md:text-base whitespace-nowrap"
+            >
+              GitHub
+            </a>
 
-          <a
-            href="#contact"
-            className="px-3 py-2 sm:px-4 sm:py-2 md:px-6 md:py-3 border-2 border-white text-white rounded-full hover:bg-white hover:text-gray-900 transition-colors text-center text-xs sm:text-sm md:text-base whitespace-nowrap"
-            onClick={(e) => {
-              e.preventDefault()
-              const contactSection = document.getElementById("contact")
-              if (contactSection) {
-                contactSection.scrollIntoView({ behavior: "smooth" })
-              }
-            }}
-          >
-            Contact
-          </a>
+            <a
+              href="#contact"
+              className="px-3 py-2 sm:px-4 sm:py-2 md:px-6 md:py-3 border-2 border-white text-white rounded-full hover:bg-white hover:text-gray-900 transition-colors text-center text-xs sm:text-sm md:text-base whitespace-nowrap"
+              onClick={(e) => {
+                e.preventDefault()
+                const contactSection = document.getElementById("contact")
+                if (contactSection) {
+                  contactSection.scrollIntoView({ behavior: "smooth" })
+                }
+              }}
+            >
+              Contact
+            </a>
+          </div>
         </div>
       </div>
     </div>
