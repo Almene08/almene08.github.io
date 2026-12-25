@@ -1,168 +1,195 @@
 "use client"
 
-import type React from "react"
+import type { MouseEvent } from "react"
+import { useEffect, useRef, useState } from "react"
+import { ChevronDown, Menu, X } from "lucide-react"
 
-import { useState, useEffect } from "react"
-import Link from "next/link"
+const primaryLinks = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+]
+
+const researchLinks = [
+  { id: "publications", label: "Selected Publications" },
+  { id: "talks", label: "Talks & Presentations" },
+  { id: "projects", label: "Additional Research Projects" },
+]
+
+const otherLinks = [
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
+  { id: "involvement", label: "Leadership & Service" },
+  { id: "contact", label: "Contact" },
+]
+
+const sectionIds = [...primaryLinks, ...researchLinks, ...otherLinks].map((link) => link.id)
 
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState("home")
-  const [scrolled, setScrolled] = useState(false)
+  const [researchOpen, setResearchOpen] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const navRef = useRef<HTMLElement>(null)
+  const researchButton = useRef<HTMLButtonElement>(null)
+  const mobileButton = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    const handleScroll = () => {
-      const position = window.scrollY
+    const updateActiveSection = () => {
+      const offset = (navRef.current?.offsetHeight ?? 64) + 24
+      let current = "home"
 
-      if (position > window.innerHeight - 80) {
-        setScrolled(true)
-      } else {
-        setScrolled(false)
+      for (const id of sectionIds) {
+        const section = document.getElementById(id)
+        if (section && section.getBoundingClientRect().top <= offset) current = id
       }
 
-      // Determine active section based on scroll position
-      const sections = ["home", "about", "publications", "projects", "experience", "skills", "involvement", "miscellaneous", "contact"]
-      const sectionElements = sections.map((id) =>
-        id === "home" ? document.querySelector("main") : document.getElementById(id),
-      )
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
+        current = "contact"
+      }
 
-      sectionElements.forEach((section, index) => {
-        if (!section) return
-
-        const sectionTop = section.offsetTop
-        const sectionHeight = section.offsetHeight
-
-        if (position >= sectionTop - 200 && position < sectionTop + sectionHeight - 200) {
-          setActiveSection(sections[index])
-        }
-      })
+      setActiveSection(current)
     }
 
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
+    const closeOutside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !navRef.current?.contains(event.target)) {
+        setResearchOpen(false)
+        setMobileOpen(false)
+      }
+    }
+
+    updateActiveSection()
+    window.addEventListener("scroll", updateActiveSection, { passive: true })
+    window.addEventListener("resize", updateActiveSection)
+    document.addEventListener("pointerdown", closeOutside)
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection)
+      window.removeEventListener("resize", updateActiveSection)
+      document.removeEventListener("pointerdown", closeOutside)
+    }
   }, [])
 
-  const scrollToSection = (sectionId: string) => {
-    const section = sectionId === "home" ? document.querySelector("main") : document.getElementById(sectionId)
+  function navigate(event: MouseEvent<HTMLAnchorElement>, id: string) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    const section = document.getElementById(id)
+    if (!section) return
 
-    if (section) {
-      window.scrollTo({
-        top: sectionId === "home" ? 0 : section.offsetTop - 70,
-        behavior: "smooth",
-      })
-    }
+    event.preventDefault()
+    setResearchOpen(false)
+    setMobileOpen(false)
+    setActiveSection(id)
+
+    const offset = (navRef.current?.offsetHeight ?? 64) + 12
+    const top = id === "home" ? 0 : section.getBoundingClientRect().top + window.scrollY - offset
+
+    window.history.replaceState(null, "", "#" + id)
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    })
+  }
+
+  const researchActive = researchLinks.some((link) => link.id === activeSection)
+
+  function renderLink(link: { id: string; label: string }, variant: "desktop" | "dropdown" | "mobile") {
+    const active = link.id === activeSection
+    const layout = variant === "desktop"
+      ? "px-3 py-2 rounded-md whitespace-nowrap"
+      : "block w-full px-4 py-3 rounded-md"
+    return (
+      <a
+        key={link.id}
+        href={"#" + link.id}
+        aria-current={active ? "location" : undefined}
+        onClick={(event) => navigate(event, link.id)}
+        className={`${layout} text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+          active ? "bg-blue-50 text-blue-700" : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+        }`}
+      >
+        {link.label}
+      </a>
+    )
   }
 
   return (
     <nav
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-        scrolled ? "bg-white shadow-md" : "bg-transparent"
-      }`}
+      ref={navRef}
+      aria-label="Main navigation"
+      className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/95 shadow-sm backdrop-blur"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          if (researchOpen) researchButton.current?.focus()
+          if (mobileOpen) mobileButton.current?.focus()
+          setResearchOpen(false)
+          setMobileOpen(false)
+        }
+      }}
     >
-      <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-8">
-        <div className="flex justify-center h-16">
-          <div className="flex items-center min-w-0">
-            <div className="flex items-center space-x-1 sm:space-x-2 md:space-x-4 overflow-x-auto">
-              <NavLink
-                href="#about"
-                active={activeSection === "about"}
-                scrolled={scrolled}
-                onClick={() => scrollToSection("about")}
-              >
-                About
-              </NavLink>
-              <NavLink
-                href="#publications"
-                active={activeSection === "publications"}
-                scrolled={scrolled}
-                onClick={() => scrollToSection("publications")}
-              >
-                Publications
-              </NavLink>
-              <NavLink
-                href="#projects"
-                active={activeSection === "projects"}
-                scrolled={scrolled}
-                onClick={() => scrollToSection("projects")}
-              >
-                Projects
-              </NavLink>
-              <NavLink
-                href="#experience"
-                active={activeSection === "experience"}
-                scrolled={scrolled}
-                onClick={() => scrollToSection("experience")}
-              >
-                Experience
-              </NavLink>
-              <NavLink
-                href="#skills"
-                active={activeSection === "skills"}
-                scrolled={scrolled}
-                onClick={() => scrollToSection("skills")}
-              >
-                Skills
-              </NavLink>
-              <NavLink
-                href="#involvement"
-                active={activeSection === "involvement"}
-                scrolled={scrolled}
-                onClick={() => scrollToSection("involvement")}
-              >
-                Involvement
-              </NavLink>
-              {/* <NavLink
-                href="#miscellaneous"
-                active={activeSection === "miscellaneous"}
-                scrolled={scrolled}
-                onClick={() => scrollToSection("miscellaneous")}
-              >
-                Misc
-              </NavLink> */}
-              {/*
-              <NavLink
-                href="#contact"
-                active={activeSection === "contact"}
-                scrolled={scrolled}
-                onClick={() => scrollToSection("contact")}
-              >
-                Contact
-              </NavLink>
-              */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="hidden lg:flex h-16 items-center justify-center gap-2">
+          {primaryLinks.map((link) => renderLink(link, "desktop"))}
+
+          <div className="relative">
+            <button
+              ref={researchButton}
+              type="button"
+              aria-expanded={researchOpen}
+              aria-controls="research-navigation"
+              onClick={() => setResearchOpen((open) => !open)}
+              className={`flex items-center gap-1 px-3 py-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                researchActive ? "bg-blue-50 text-blue-700" : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+              }`}
+            >
+              Research
+              <ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform ${researchOpen ? "rotate-180" : ""}`} />
+            </button>
+            <div
+              id="research-navigation"
+              hidden={!researchOpen}
+              className="absolute left-0 top-full mt-2 min-w-[260px] rounded-lg border border-gray-200 bg-white p-1 shadow-lg"
+            >
+              {researchLinks.map((link) => renderLink(link, "dropdown"))}
             </div>
           </div>
+
+          {otherLinks.map((link) => renderLink(link, "desktop"))}
+        </div>
+
+        <div className="flex h-16 items-center justify-between lg:hidden">
+          <a
+            href="#home"
+            onClick={(event) => navigate(event, "home")}
+            className="text-sm font-semibold text-gray-900 px-2 py-2"
+          >
+            Home
+          </a>
+          <button
+            ref={mobileButton}
+            type="button"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMobileOpen((open) => !open)}
+            className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          >
+            {mobileOpen ? "Close" : "Menu"}
+            {mobileOpen ? <X aria-hidden="true" className="h-5 w-5" /> : <Menu aria-hidden="true" className="h-5 w-5" />}
+          </button>
         </div>
       </div>
+
+      <div
+        id="mobile-navigation"
+        hidden={!mobileOpen}
+        className="absolute left-0 right-0 top-full max-h-[80vh] overflow-y-auto border-b border-gray-200 bg-white px-4 py-3 shadow-lg lg:hidden"
+      >
+        {renderLink(primaryLinks[1], "mobile")}
+        <div className="my-2 border-y border-gray-100 py-2">
+          <p className="px-4 py-2 text-xs font-semibold uppercase tracking-wide text-gray-500">Research</p>
+          <div className="pl-3">
+            {researchLinks.map((link) => renderLink(link, "mobile"))}
+          </div>
+        </div>
+        {otherLinks.map((link) => renderLink(link, "mobile"))}
+      </div>
     </nav>
-  )
-}
-
-interface NavLinkProps {
-  href: string
-  active: boolean
-  scrolled: boolean
-  onClick: () => void
-  children: React.ReactNode
-}
-
-function NavLink({ href, active, scrolled, onClick, children }: NavLinkProps) {
-  return (
-    <Link
-      href={href}
-      onClick={(e) => {
-        e.preventDefault()
-        onClick()
-      }}
-      className={`px-2 sm:px-3 py-2 text-xs sm:text-sm font-medium transition-colors duration-300 whitespace-nowrap ${
-        active
-          ? scrolled
-            ? "text-gray-900 border-b-2 border-gray-900"
-            : "text-white border-b-2 border-white"
-          : scrolled
-            ? "text-gray-500 hover:text-gray-900"
-            : "text-gray-300 hover:text-white"
-      }`}
-    >
-      {children}
-    </Link>
   )
 }
