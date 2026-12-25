@@ -353,7 +353,7 @@ export default function Publications() {
   }
 
   return (
-    <section id="publications" className="py-20 bg-gray-50">
+    <section id="publications" className="py-20 bg-gray-50 scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Heading */}
@@ -432,7 +432,7 @@ function ResearchPublicationsCard({
           textUnderlineOffset: "6px",
         }}
       >
-        Selected Research
+        Selected Publications
       </h3>
 
       <div className="space-y-6">
@@ -449,7 +449,7 @@ function ResearchPublicationsCard({
             <div className="flex flex-wrap items-center gap-2 mb-3">
               {publication.featured && (
                 <span className="px-3 py-1 text-xs font-semibold rounded-full bg-purple-100 text-purple-800">
-                  Featured Research
+                  Featured Publication
                 </span>
               )}
 
@@ -529,8 +529,9 @@ function TalksAndPresentationsCard({
 
   return (
     <div
+      id="talks"
       ref={ref}
-      className={`bg-white rounded-xl shadow-lg p-6 md:p-8 transition-all duration-500 ${
+      className={`scroll-mt-20 bg-white rounded-xl shadow-lg p-6 md:p-8 transition-all duration-500 ${
         inView
           ? "opacity-100 translate-y-0"
           : "opacity-0 translate-y-10"
