@@ -32,11 +32,16 @@ const projects: ResearchProject[] = [
     title: "Multi-Agent Oversight and Verification",
     area: "AI control · Apart Research Swarm Alignment Hackathon, November 2026",
     description:
-      "Contributed an evaluation framework and analysis to the Dynamic Agent Reallocation (DAR) team, studying how programmatic validation, scheduling constraints, and independent acceptance checks can help supervise delegation between Root and Worker agents.",
+      "Contributed the evaluation framework and requirement-level record template to Formalize or Lose It, a collaborative study of executable oversight in the Dynamic Agent Reallocation (DAR) team. Investigated how to assess requirement fidelity, action boundaries, planning autonomy, and auditability in multi-agent delegation.",
     methods:
       "Supervisory rule audits, deterministic validation, independent acceptance checks, fault injection",
     finding:
       "Our team found 39 of 84 supervisory rules were prompt-only. With additional programmatic checks, five of six initially missed faults were detected in the replay experiments.",
+    links: [
+      { label: "Preprint", url: "https://zenodo.org/records/24292369" },
+      { label: "Code & Data", url: "https://github.com/nimayshah123/dar-executable-constraints" },
+      { label: "Research Release", url: "https://discuss.huggingface.co/t/research-release-formalize-or-lose-it-experimental-results-on-executable-oversight-in-agent-swarms/192381" },
+    ],
   },
 ]
 
