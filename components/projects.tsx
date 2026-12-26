@@ -16,11 +16,17 @@ const projects: ResearchProject[] = [
     title: "Mechanistic Interpretability of Evidence-Following in LLMs",
     area: "Mechanistic interpretability · Foundation Models and Alignment, Fall 2026",
     description:
-      "Designed behavioral evaluations of Gemma 3 4B-IT using 300 synthetic studies across five scientific domains and real clinical-trial data. Studied how conflicting prompt statements change model decisions and investigated internal representations associated with these changes.",
+      "Designed behavioral evaluations of Gemma 3 4B-IT using 300 synthetic scenarios across five scientific domains and 1,800 matched prompts derived from 300 annotated clinical-trial results. Studied how conflicting prompt statements change model decisions and investigated internal representations associated with these changes.",
     methods:
       "Activation patching, sparse autoencoders (SAEs), activation steering and conditional clamping",
     finding:
       "On held-out synthetic supporting-evidence cases, conditional activation clamping reduced override rates from 94% to 69%, with neutral accuracy unchanged at 94%. Transfer to real clinical-trial data was limited.",
+    links: [
+      { label: "Code & Data", url: "https://github.com/Almene08/evidence-vs-preference" },
+      { label: "Executed Notebook", url: "https://github.com/Almene08/evidence-vs-preference/blob/HEAD/SAE_Notebook.ipynb" },
+      { label: "Results", url: "https://github.com/Almene08/evidence-vs-preference/blob/HEAD/report/RESULTS.md" },
+      { label: "Presentation", url: "https://github.com/Almene08/evidence-vs-preference/blob/HEAD/docs/final-presentation.pdf" },
+    ],
   },
   {
     title: "Multi-Agent Oversight and Verification",
